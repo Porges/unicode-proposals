@@ -1,0 +1,346 @@
+\documentclass[article,a4paper,final]{memoir}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{rotating}
+\usepackage{subfig}
+\usepackage[colorlinks=true,linkcolor={red!50!black},citecolor={blue!50!black},urlcolor={blue!80!black}]{hyperref}
+\usepackage[english,bidi=basic]{babel}
+\usepackage[backend=biber,style=iso-numeric]{biblatex}
+\usepackage{ccicons}
+\usepackage{float}
+\addbibresource{Geomantic Figures.bib}
+\setmainfont{Brill}
+\setmonofont{Consolas}
+\newfontfamily\braille{Segoe UI Symbol}
+\newfontfamily\genii[Scale=1.4]{AlphabetGenii}
+\newfontfamily\occ{NI Occult Symbols}
+\newfontfamily\mayan{Babelstone Mayan Numerals}
+\newfontfamily\geom{Geomantic}
+\babelfont[arabic]{rm}{Times New Roman}
+\babelfont[chinese]{rm}{Simsun}
+\graphicspath{ {./images/} }
+\title{Proposal to encode Geomantic Figures}
+\author{George Pollard \\ \href{mailto:porges@porg.es}{\small\texttt{porges@porg.es}}}
+\newcommand{\via}{{\occ n}}
+\newcommand{\caudadraconis}{{\occ r}}
+\newcommand{\puer}{{\occ p}}
+\newcommand{\fortunaminor}{{\occ t}}
+\newcommand{\puella}{{\occ o}}
+\newcommand{\amissio}{{\occ v}}
+\newcommand{\carcer}{{\occ x}}
+\newcommand{\laetitia}{{\occ y}}
+\newcommand{\caputdraconis}{{\occ q}}
+\newcommand{\conjunctio}{{\occ w}}
+\newcommand{\acquisitio}{{\occ u}}
+\newcommand{\rubeus}{{\occ |}}
+\newcommand{\fortunamajor}{{\occ s}}
+\newcommand{\albus}{{\occ \{}}
+\newcommand{\tristitia}{{\occ z}}
+\newcommand{\populus}{{\occ m}}
+
+
+\footnotesinmargin
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+
+\nouppercaseheads
+\makepagestyle{mystyle}
+\makeevenhead{mystyle}{\thepage}{\itshape Proposal to encode Geomantic Figures}{}
+\makeoddhead{mystyle}{}{\itshape Proposal to encode Geomantic Figures}{\thepage}
+%\makeevenfoot{mystyle}{}{\thepage}{}
+%\makeoddfoot{mystyle}{}{\thepage}{}
+\pagestyle{mystyle}
+%\setlength{\marginparwidth}{1.3\marginparwidth}
+
+\begin{document}
+\maketitle
+\chapter{Introduction}
+Unicode currently contains characters encoded for several combinatorial divinatory systems including those of the \foreignlanguage{chinese}{太玄經} Tài Xuán Jīng (87 characters in the Tai Xuan Jing Symbols block), the \foreignlanguage{chinese}{易經} Yì Jīng or I Ching (64 characters in the Yijing Hexagram Symbols block), and the \foreignlanguage{chinese}{八卦} Bā Guà (2+4+8 characters in the Miscellaneous Symbols block). It does not yet contain figures for the geomantic tradition, which have been used in many places around the world.
+
+\emph{Geomancy} is the name under which this form of divination is referred to in English.\footnote{“Geomancy” here should not be confused with “geomancy” in the Chinese tradition (i.e. Feng Shui), which is of a different form and not related to the systems discussed here.} These geomantic symbols are used in the \foreignlanguage{arabic}{علم الرمل} \emph{ʿilm al-raml} of Arabic and Persian sources, the Sikidy of the Malagasy, the Gara of the Sara,\cite{smith_nature_1979} and the Ifá of the Yoruba---where they are used in pairs, and the production and interpretation of the symbols differs significantly.\cite{bascom_ifa_1969} This list is not exhaustive.
+
+\begin{figure}[h]\centering
+\includegraphics[width=4cm]{1024px-Geomantic_figures.svg.png}
+\caption{The sixteen geomantic figures, in a dotted style.}
+\end{figure}
+
+There are sixteen geomantic symbols. Each consists of four markers of parity (even or odd) stacked one atop the other.\footnote{The symbols are always arranged vertically in traditional divinatory sources. The only places I know of that use a horizontal presentation are some 19th-century editions of “Napoleon’s Oraculum”, where the oracle is presented as a parlor game. See \fref{fig:cards}.} In the Arabic/European traditions the correspondence is that odd parity is represented by a single dot and even parity by two dots. In Ifá and related systems the correspondence is the opposite.\cite[8]{bascom_ifa_1969} In handwritten sources the two dots are often drawn instead as a horizontal line, and sometimes the single dot is presented as a vertical line (see \fref{fig:incunabula}). In printed sources the marks are most commonly presented as separate dots, and this is  invariably the case in European texts. There are also ``occulted'' variations of the symbols which obscure the underlying construction, which will be presented below; these variations are purely stylistic and do not require separate encoding.
+
+\chapter{Suitability for inclusion}
+
+These symbols are characters according to the definition in the Glossary. As far as I could find, they do not appear in the Archive of Notices of Non-Approval, nor in the Unicode Pipeline Table.
+
+These symbols appear in many pre-computer documents describing the divinatory practice---both handwritten and printed---, and they are distinct from the symbols used for other forms of divination.\footnote{\label{fn:isomorphism}An isomorphism can be described between the Tai Xuan Jing Symbols and the geomantic figures, but the geomantic figures are always distinct in form from them, and can be written with many unusual variants which would never be used for the TXJ characters.} Therefore, it would be useful to encode these characters for the transcription of existing works, and to enable textual search of such characters. 
+
+It would also benefit current practitioners of these systems of divination (“geomancers”) if they were able to use the symbols online; below I have collected evidence of people representing these symbols through combinations of other encoded symbols, with various degrees of success.
+
+\chapter{Evidence of use}
+
+\section{In running text}
+
+Figures \ref{fig:incunabula}, \ref{fig:bookofstars}, \ref{fig:ts-k1-12}, \ref{fig:surkhab} and \ref{fig:al-raml} show evidence of use of these figures in running text. These examples were obtained with only a couple of hours’ search, so with dedicated work many more examples would be able to be sourced.
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{incunabula.jpg}
+
+\vspace{0.5cm}
+
+\includegraphics[width=\textwidth]{incunabula_detail.jpg}
+\caption{\label{fig:incunabula}This manuscript by Rabbi \href{https://en.wikipedia.org/wiki/Yitzhak_Kaduri}{Yitzchak Kaduri} (dated 1973) includes records of geomantic divinations below many entries. Image from \href{https://twitter.com/incunabula/status/1363169516881076227}{@incunabula on Twitter}, used with permission.}
+\end{figure}
+
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{bookofstars.jpg}
+
+\vspace{0.5cm}
+
+\includegraphics[width=\textwidth]{bookofstars_detail1.jpg}
+
+\vspace{0.5cm}
+
+\includegraphics[width=\textwidth]{bookofstars_detail2.jpg}
+
+
+\caption{\label{fig:bookofstars}Page from the \emph{Kitāb al-nujūm} (Book of Stars), published some time between 1700–1800. Image from the \href{https://www.loc.gov/resource/gdcwdl.wdl_17151/?sp=12&r=0.065,-0.013,0.926,0.816,0}{Library of Congress}.}
+\end{figure}
+
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{MS-TS-K-00001-00012-000-00001.jpg}
+
+\vspace{0.5cm}
+
+\includegraphics[width=\textwidth]{tsk-detail.jpg}
+\caption{\label{fig:ts-k1-12}Manuscript T-S K1.12 from the Cairo Genizah shows geomantic figures in running text (Hebrew \& Judæo-Arabic). Image from \href{https://cudl.lib.cam.ac.uk/view/MS-TS-K-00001-00012/1}{Cambridge University Library}.}
+\end{figure}
+
+\begin{sidewaysfigure}
+\includegraphics[height=14cm]{ldpd_13892500_000_0008.jpg}%
+\includegraphics[height=14cm]{ldpd_13892500_000_0007.jpg}%
+\caption{\label{fig:surkhab}Pages from \emph{Kitāb-i Surkhāb dar ʻilm-i raml} (Persian, 1528), showing figures in running text and a table. Image from \href{https://archive.org/details/ldpd_13892500_000/page/n7/mode/2up}{Internet Archive}.}
+\end{sidewaysfigure}
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{iiif-service_amed_amedpllc_00406680824_0083-full-pct_50-0-default.jpg}
+\caption{\label{fig:al-raml}A page from \emph{Miṣdāq al-raml} (Persian, 1886) showing geomantic figures in running text. Image from the \href{https://www.loc.gov/resource/amedpllc.00406680824/?sp=83}{Library of Congress}.}
+\end{figure}
+
+\section{In tables or aside from text}
+
+It is easy to find examples of the use of these symbols adjacent to text discussing them, or in tables or diagrams. See figures \ref{fig:ts-k1-7}, \ref{fig:agrippa_diagram}. This method is often used in printed books, where due to the lack of pre-cast figures, symbols were also assembled out of asterisks (\fref{fig:asterisks}), the letter ‘o’ (\fref{fig:letter-o}), or simply replaced by numeric representations (\fref{fig:numbers}).
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{MS-TS-K-00001-00007-000-00001.jpg}
+
+\vspace{0.5cm}
+
+\includegraphics[width=\textwidth]{MS-TS-K-00001-00007-000-00002.jpg}
+\caption{\label{fig:ts-k1-7}Manuscript T-S K1.7 from the Cairo Genizah shows figures in two different styles, ‘dotted’ and ‘stroked’, adjacent to text discussing them (Hebrew). Image from \href{https://cudl.lib.cam.ac.uk/view/MS-TS-K-00001-00007/1}{Cambridge University Library}.}
+\end{figure}
+
+\begin{sidewaysfigure}[p]
+\centering
+\subfloat[]{{\includegraphics[width=9cm]{agrippa_english_diagram_2.jpg}}}%
+\subfloat[]{{\includegraphics[width=9cm]{agrippa_english_diagram_1.jpg}}}%
+\caption{\label{fig:agrippa_diagram}The same diagram from two different editions of Robert Turner’s translation of Agrippa’s fourth book of \emph{De Occulta Philosophia} (\href{https://archive.org/details/henry-cornelius-agrippas-fourth-book-of-occult-philosophy_202102/page/8/mode/2up}{1655} \& \href{https://archive.org/details/bib_fict_4103360/page/8/mode/2up}{1665}). Here the geomantic figures are presented on an equal standing to the alchemical-planetary and zodiac symbols. (The later edition has an error in the lunar figure.)}
+\end{sidewaysfigure}
+
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth]{lageomancedvseig00catt_0038.jpg}
+\caption{\label{fig:asterisks}Geomantic figures assembled out of asterisks, \emph{La geomance dv Seigneur Chriſtofe de Cattan, gentilhomme Geneuoys} (French, 1558). Image from \href{https://archive.org/details/lageomancedvseig00catt/page/n37/mode/2up}{Internet Archive}.}
+\end{figure}
+
+
+\begin{figure}[p]\centering
+\includegraphics[width=0.9\textwidth]{b3299753x_0040.jpg}
+\caption{\label{fig:letter-o}Geomantic figures assembled out of the letter ‘o’, second edition of Robert Fludd’s \emph{Fasciculus Geomanticus} (Latin, 1687). Image from \href{https://archive.org/details/b3299753x/page/n39/mode/2up}{Internet Archive}.}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[height=10cm]{b3299414x_0026.jpg}%
+\includegraphics[height=10cm]{b3299414x_0027.jpg}%
+\caption{\label{fig:numbers}Numbers used to represent geomantic figures, \emph{La geomancie et nomancie des anciens} (French, 1704). Image from \href{https://archive.org/details/b3299414x/page/4/mode/2up}{Internet Archive}.}
+\end{figure}
+
+\section{In art or on objects}
+
+In figures \ref{fig:board} and \ref{fig:bmuseum} are depictions of geomantic symbols on objects. \fref{fig:bookofwonders} shows a figure in a work of Islamic art, alongside its description.
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{28495807048_94feec34d8_o.jpg}
+\caption{\label{fig:board} Geomantic figures on a board from EKPA divination school, Benin. Image © 2017 \href{https://www.flickr.com/photos/carsten_tb/28495807048}{Carsten ten Brink}, used under \href{https://creativecommons.org/licenses/by-nc-nd/2.0/}{\ccbyncnd}.}
+\end{figure}
+
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{345717001.jpg}
+\caption{\label{fig:bmuseum} Divinatory device made in Syria (1241–2). Image © \href{https://www.britishmuseum.org/collection/object/W_1888-0526-1}{The Trustees of the British Museum}, used under \href{http://creativecommons.org/licenses/by-nc-sa/4.0/}{\ccbyncsa}.}
+\end{figure}
+
+\begin{figure}[hp]
+\includegraphics[width=\textwidth]{Kitab al-Bulhan_0340.jpg}
+\caption{\label{fig:bookofwonders} A geomantic figure (Amissio) in the Kitāb al-Bulhān (Book of Wonders, c. 1390). Image from \href{https://archive.org/details/KitabAlBulhan/page/n340/mode/1up}{Internet Archive}.}
+\end{figure}
+
+
+\chapter{Evidence of want}
+
+I have recently collected two examples from Twitter of users using alternate characters to represent geomantic figures in online text; see \fref{fig:nicknames}. On other websites asterisks have been (attempted) to be used to construct the figures (\fref{fig:encoding_problem}). In most cases, website authors must currently fall back to using images as a substitute.
+
+\begin{sidewaysfigure}[hp]
+\centering
+\subfloat[Twitter user \href{https://twitter.com/gldrdragon/status/1663766830886928384}{@gldrdragon uses} U+2022 BULLET and U+007C VERTICAL LINE to construct geomantic figures.]{{\includegraphics[width=8cm]{nicknames.jpg}}}%
+\qquad
+\subfloat[Twitter user \href{https://twitter.com/edwardW2/status/1274195547985833987}{@edwardW2 uses} Unicode characters from the Mathematical Operators block to approximate geomantic figures.]{{\includegraphics[width=8cm]{Ea7Z7hYUYAAuk4T.jpg}}}%
+\caption{\label{fig:nicknames}People trying to work around the lack of geomantic figures in Unicode.}
+\end{sidewaysfigure}
+
+\begin{figure}[hp]
+\centering
+\frame{\includegraphics[width=3cm]{encoding_problem.jpg}}
+\caption{\label{fig:encoding_problem}A website author \href{https://collegeofgeomancy.com/geomantic-divination-course}{valiantly attempts} to use U+002A ASTERISK to construct their figures, but they are thwarted by their website publishing software, which turns some lines into bulleted lists.}
+\end{figure}
+
+\chapter{Character properties}
+
+These characters should have the same basic properties as already-encoded divinatory characters:
+
+\begin{itemize}
+\item General Category: Other Symbol
+\item Canonical Combining Class: 0
+\item BIDI: Other Neutral 
+\item Bidi Mirrored: N
+\end{itemize}
+
+\paragraph{Directionality} In the production of a geomantic (`shield') chart the figures are ``read'' in a right-to-left order (\fref{fig:incunabula} also shows a full chart written in linearized form in a single right-to-left line with Hebrew text). In Ifá the characters are always used in pairs, which are ``read'' in right-to-left order (the name of the right figure coming before the name of the left figure). The Ifá pairs are also constructed in right-to-left order in Ifá, but they are ``written'' during a divination by moving across both characters: the first row on both is entered before the second row of both, etc.\cite[41]{bascom_ifa_1969} Despite this preference for a right-to-left ordering, I think that to impose this ordering strictly would only serve to confuse users of Latin scripts, and they should be considered to be standalone figures the same as other divinatory symbols which match the ordering of the surrounding text. European practitioners do not have any concept that the figures would be read right-to-left when placed in linear sequence.
+
+\begin{figure}[H]\centering
+\includegraphics[width=9cm]{mothers_daughters.png}
+\caption{A geomantic `shield' chart with colour-coding to show how the four `mothers' (top-right) are read in a right-to-left order to produce the `daughters' (top-left).}
+\end{figure}
+
+\paragraph{Naming} I would suggest using the Latin names for the characters as these have been stable for a long time and are still currently used by practitioners. Using names from Arabic or other non-Latin scripts would face the usual issues of transliteration, and the names used in Ifá differ according to school and region.
+
+\paragraph{Ordering} There is no standard ordering for the geomantic figures. In European geomancy none is used. In Ifá divination an ordering is used, but there are at least two different systems, and possibly as many as twenty-one.\cite[48]{bascom_ifa_1969} Thus, I suggest a ``mathematical'' structural arrangement where they are ordered according to their binary value, where two dots is treated as 0 and one as 1 (assuming the least-significant bit at the bottom).\footnote{Note that this parity correspondence matches the Arabic/European traditions but is the opposite of the Ifá-related traditions; I have chosen this version as it may also facilitate easy programmatic manipulation of the figures, as the bit-wise exclusive-or (\textsc{XOR}) operation based upon the parity is used in the production of a full geomantic reading — see the chart on the previous page. This combining operation is not used in Ifá.}
+
+According to the proceeding arguments, the following data for the characters is given, assuming that the characters will begin at U+1CEE0 within the new Miscellaneous Symbols Supplement block:
+
+\begin{verbatim}
+1CEE0;GEOMANTIC FIGURE POPULUS;So;0;ON;;;;;N;;;;;
+1CEE1;GEOMANTIC FIGURE TRISTITIA;So;0;ON;;;;;N;;;;;
+1CEE2;GEOMANTIC FIGURE ALBUS;So;0;ON;;;;;N;;;;;
+1CEE3;GEOMANTIC FIGURE FORTUNA MAJOR;So;0;ON;;;;;N;;;;;
+1CEE4;GEOMANTIC FIGURE RUBEUS;So;0;ON;;;;;N;;;;;
+1CEE5;GEOMANTIC FIGURE ACQUISITIO;So;0;ON;;;;;N;;;;;
+1CEE6;GEOMANTIC FIGURE CONJUNCTIO;So;0;ON;;;;;N;;;;;
+1CEE7;GEOMANTIC FIGURE CAPUT DRACONIS;So;0;ON;;;;;N;;;;;
+1CEE8;GEOMANTIC FIGURE LAETITIA;So;0;ON;;;;;N;;;;;
+1CEE9;GEOMANTIC FIGURE CARCER;So;0;ON;;;;;N;;;;;
+1CEEA;GEOMANTIC FIGURE AMISSIO;So;0;ON;;;;;N;;;;;
+1CEEB;GEOMANTIC FIGURE PUELLA;So;0;ON;;;;;N;;;;;
+1CEEC;GEOMANTIC FIGURE FORTUNA MINOR;So;0;ON;;;;;N;;;;;
+1CEED;GEOMANTIC FIGURE PUER;So;0;ON;;;;;N;;;;;
+1CEEE;GEOMANTIC FIGURE CAUDA DRACONIS;So;0;ON;;;;;N;;;;;
+1CEEF;GEOMANTIC FIGURE VIA;So;0;ON;;;;;N;;;;;
+\end{verbatim}
+
+\chapter{Form of the characters}
+
+In \tref{t:genii}, I include as representative glyphs examples of the figures as shown in “Alphabet of the Genii” (\texttt{ALPHGENI.TTF}), a freeware font created in 2000 by one “FuzzyPeg”,\cite{noauthor_alphabets_nodate} as well as the freeware\footnote{And I quote: “All these TrueType fonts are freeware; they may be redistributed provided no charge is made and the information in the font headers is left intact; they may be used in any document commercial or otherwise without payment.  These fonts are provided “as is” and no warranty or claim of usefulness for any particular purpose is made or should be understood.  Nu Isis Working group and the individual creators of these fonts accept no responsibility for any consequences soever including but not limited to loss of data damage to computer hardware demonic possession entrapment in the Tunnels being torn limb from limb by Choronzon the return of the Great Old Ones or the immanentization of the Eschaton arising out of the use abuse misuse or disuse of these fonts in any way shape or form.  Your co-operation is appreciated.”} font “NI Occult Symbols” (\texttt{NIOCS\_\_\_.TTF}) produced by the Nu Isis Working Group.\cite{nu_isis} Both of these fonts are encoded in a “Wingdings” style where letters and punctuation are replaced with the special characters.
+
+Finally, I include a font that I created for this proposal named ``Geomantic'' which contains glyphs which are encoded at the codepoints suggested above. The glyphs in this table are presented in the codepoint order as suggested above.
+
+
+Forms of the figures other than those shown in the images referenced so far are also used; Agrippa in particular presents some interesting graphical variations on the characters (\fref{fig:agrippa}). Later examples which are based on Agrippa’s versions show further differences (\fref{fig:barrett}). Fonts may therefore make different choices about how the geomantic figures should be presented.
+
+\begin{center}
+\includegraphics[width=4cm]{four_ways.jpg} \\
+Four ways to write Puer: dots (common in printed or European sources), dots and strokes (seen in Arabic and Persian sources, e.g. \fref{fig:bookofstars}), strokes (see \fref{fig:incunabula}), and joined strokes (seen in \cite{bascom_ifa_1969}).
+\end{center}
+
+
+\begin{table}\centering
+\begin{tabular}{lcc|c} \toprule
+Name & Genii & Nu Isis & Geomantic \\ \midrule
+Populus & {\genii ,} & {\occ m} & {\geom 𜻠} \\
+Tristitia & {\genii +} & {\occ z} & {\geom 𜻡} \\
+Albus & {\genii *} & {\occ \{}  & {\geom 𜻢} \\
+Fortuna Major & {\genii )} & {\occ s}  & {\geom 𜻣} \\
+Rubeus & {\genii 0} & {\occ |}  & {\geom 𜻤} \\
+Acquisitio & {\genii /} & {\occ u}  & {\geom 𜻥} \\
+Conjunctio & {\genii .} & {\occ w}  & {\geom 𜻦} \\
+Caput Draconis & {\genii -} & {\occ q}  & {\geom 𜻧} \\
+Laetitia & {\genii \$} & {\occ y}  & {\geom 𜻨} \\
+Carcer & {\genii \#} & {\occ x}  & {\geom 𜻩} \\
+Amissio & {\genii "} & {\occ v}  & {\geom 𜻪} \\
+Puella & {\genii !}& {\occ o}  & {\geom 𜻫}  \\
+Fortuna Minor & {\genii (}& {\occ t}  & {\geom 𜻬}  \\
+Puer & {\genii '} & {\occ p}  & {\geom 𜻭}  \\
+Cauda Draconis & {\genii \&} & {\occ r}  & {\geom 𜻮}  \\
+Via & {\genii \%} & {\occ n}   & {\geom 𜻯} \\ \bottomrule
+\end{tabular}
+\caption{\label{t:genii}Example glyphs as given by the AlphabetGenii and NI Occult Symbols fonts, alongside proposed representative glyphs.}
+\end{table}
+
+\begin{sidewaysfigure}[p]
+\centering
+\subfloat[]{{\includegraphics[width=10cm]{agrippa1.jpg}}}%
+\subfloat[]{{\includegraphics[width=10cm]{agrippa2.jpg}}}%
+\caption{\label{fig:agrippa}Variations on the geomantic figures, from Agrippa’s \href{https://archive.org/details/2213011R.nlm.nih.gov/page/n211}{\emph{De Occulta Philosophia} book 3} (published 1533).}
+\end{sidewaysfigure}
+
+
+\begin{figure}[hp]
+\centering
+\includegraphics[width=\textwidth]{barrett.jpg}
+\caption{\label{fig:barrett}Variations on the geomantic figures, from Francis Barrett’s \href{https://archive.org/details/1801-barrett-the-magus-or-celestial-intelligencer/page/n179}{\emph{The Magus, or Celestial Intelligencer}} (published 1801).}
+\end{figure}
+
+
+\begin{figure}[p]
+\centering
+\subfloat[]{{\includegraphics[height=15cm]{EL3A1ocards.jpg}}}%
+\qquad
+\subfloat[]{{\includegraphics[height=15cm]{EL3A1oanswers.jpg}}}%
+\caption{\label{fig:cards}Cards and instructions from \emph{The Oraculum, or Futurity’s Mirror} (c. 1825), showing rare horizontal presentation of figures. Images from \href{https://rosenbach.org/blog/did-napoleon-consult-this-oracle/}{the Rosenbach of the Free Library of Philadelphia}.}
+\end{figure}
+
+\chapter{Existing characters}
+
+As noted in the footnote on \pref{fn:isomorphism} some of the existing Tai Xuan Jing Symbols could be used as substitues for the geomantic figures, but as a whole they are not suitable for this purpose.
+
+Confusable characters could include much of the Braille block (depending on the font), as most of the characters are similar to two different Braille patterns. Some examples are shown in \tref{t:confusables}.
+
+\begin{table}\centering
+\begin{tabular}{rcl|lc} \toprule
+Codepoint & Glyph & Name & Geomantic Name & Figure \\ \midrule
+U+2847 & {\braille ⡇} &  BRAILLE PATTERN DOTS-1237 & Via & \via \\
+U+28B8 & {\braille⢸ } & BRAILLE PATTERN DOTS-4568 & Via & \via \\
+U+28C7 & {\braille ⣇} & BRAILLE PATTERN DOTS-12378 & Cauda Draconis & \caudadraconis \\
+U+28F8 & {\braille⣸} &  BRAILLE PATTERN DOTS-45678  & Cauda Draconis & \caudadraconis \\
+U+2867 & {\braille ⡧} & BRAILLE PATTERN DOTS-12367 & Puer & \puer \\
+U+28BC & {\braille ⢼} & BRAILLE PATTERN DOTS-34568 & Puer & \puer \\
+U+28E7 & {\braille ⣧} & BRAILLE PATTERN DOTS-123678 & Fortuna Minor & \fortunaminor \\
+U+28FC & {\braille ⣼} & BRAILLE PATTERN DOTS-345678 & Fortuna Minor & \fortunaminor \\
+ \vdots &  & \vdots & \vdots &  \\
+%U+28B9 & {\braille⢹} &  BRAILLE PATTERN DOTS-14568 & Caput Draconis & \caputdraconis \\
+%U+284F & {\braille ⡏} &  BRAILLE PATTERN DOTS-12347 & Caput Draconis & \caputdraconis \\
+ %\vdots &  & \vdots & \vdots &  \\
+U+287F& {\braille ⡿} & BRAILLE PATTERN DOTS-1234567 &  Tristitia & \tristitia \\
+U+28BF &{\braille ⢿} & BRAILLE PATTERN DOTS-1234568 & Tristitia & \tristitia \\
+U+28FF & {\braille ⣿} & BRAILLE PATTERN DOTS-1234567 & Populus & \populus \\ \midrule
+U+205E & ⁞ & VERTICAL FOUR DOTS & Via & \via \\
+U+1D2F0 & {\mayan 𝋰} & MAYAN NUMERAL SIXTEEN & Laetitia & \laetitia \\
+U+1F070 & {\braille 🁰} & DOMINO TILE VERTICAL-06-01 & Laetitia & \laetitia \\
+U+1F08E & {\braille 🂎} & DOMINO TILE VERTICAL-06-01 & Tristitia & \tristitia \\ \bottomrule
+\end{tabular}
+\caption{\label{t:confusables} Some potential confusables.}
+\end{table}
+
+\printbibliography
+
+
+\end{document}
